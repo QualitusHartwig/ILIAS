@@ -1267,6 +1267,46 @@ class ilObjSCORMLearningModule extends ilObjSAHSLearningModule
         return $retAr;
     }
 
+    /**
+     * Get the unique scaled score of a course.
+     * Conditions: Only one SCO may provide a scaled score.
+     */
+    public static function _getUniqueScaledScoreForUser(int $a_id, int $a_user): ?float
+    {
+        $set = 0;
+        $scaled = null;
+
+        foreach (self::_getAllScoIds($a_id) as $sco_id) {
+            $scores = self::_getScoresForUser($sco_id, $a_user);
+            if ($scores["scaled"] !== null) {
+                $set++;
+                $scaled = (float) $scores["scaled"];
+            }
+        }
+
+        return ($set === 1) ? $scaled : null;
+    }
+
+    /**
+     * Returns score.max for the learning module.
+     * Conditions: Only one SCO may set cmi.core.score.max.
+     */
+    public static function _getMaxScoreForUser(int $a_id, int $a_user): ?float
+    {
+        $set = 0;
+        $max = null;
+
+        foreach (self::_getAllScoIds($a_id) as $sco_id) {
+            $scores = self::_getScoresForUser($sco_id, $a_user);
+            if ($scores["max"] !== null) {
+                $set++;
+                $max = (float) $scores["max"];
+            }
+        }
+
+        return ($set === 1) ? $max : null;
+    }
+
     public function getLastVisited(int $user_id): string
     {
         global $DIC;

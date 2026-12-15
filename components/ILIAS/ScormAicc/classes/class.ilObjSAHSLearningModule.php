@@ -1118,15 +1118,18 @@ class ilObjSAHSLearningModule extends ilObject
             if (!is_null($res)) {
                 return $res * 100.0;
             }
-
-            return $res;
+        } elseif (strcmp($this->getSubType(), "scorm") == 0) {
+            $res = ilObjSCORMLearningModule::_getUniqueScaledScoreForUser($this->getId(), $user_id);
+            if (!is_null($res)) {
+                return $res * 100.0;
+            }
         }
 
         return null;
     }
 
     /**
-     * Returns score.max for the learning module, refered to the last sco where score.max is set.
+     * Returns score.max for the learning module if exactly one SCO sets score.max.
      * This is called by the certificate generator if [SCORM_POINTS_MAX] is
      * inserted.
      */
@@ -1134,6 +1137,9 @@ class ilObjSAHSLearningModule extends ilObject
     {
         if (strcmp($this->getSubType(), 'scorm2004') == 0) {
             $res = ilObjSCORM2004LearningModule::_getMaxScoreForUser($this->getId(), $user_id);
+            return $res;
+        } elseif (strcmp($this->getSubType(), 'scorm') == 0) {
+            $res = ilObjSCORMLearningModule::_getMaxScoreForUser($this->getId(), $user_id);
             return $res;
         }
 

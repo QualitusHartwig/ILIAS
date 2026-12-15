@@ -2879,8 +2879,8 @@ certificate#:#certificate_ph_sco_points_max#:#Platzhalter<br/>für Punkte<br/>ma
 certificate#:#certificate_ph_sco_points_raw#:#Platzhalter<br/>für Punkte
 certificate#:#certificate_ph_sco_points_scaled#:#Platzhalter<br/>für Punkte<br/>in Prozent
 certificate#:#certificate_ph_sco_title#:#Platzhalter<br/>für Titel
-certificate#:#certificate_ph_scormmaxpoints#:#Maximal erreichbare Punktzahl im letzten SCO, in dem der Wert für score.max gesetzt wurde (bspw. geeignet für einen Abschlusstest)
-certificate#:#certificate_ph_scormpoints#:#Punkte des SCORM-Lernmoduls in Prozent
+certificate#:#certificate_ph_scormmaxpoints#:#Maximal erreichbare Punktzahl im relevanten SCO (wenn genau ein SCO diesen Wert liefert; bspw. geeignet für einen Abschlusstest)
+certificate#:#certificate_ph_scormpoints#:#Punkte in Prozent im relevanten SCO (wenn genau ein SCO diesen Wert liefert; bspw. geeignet für einen Abschlusstest)
 certificate#:#certificate_ph_scormtitle#:#Titel des SCORM-Lernmoduls
 certificate#:#certificate_ph_scos#:#Folgende Materialien wurden zur Bestimmung des Lernfortschritts ausgewählt und stehen für Angaben im Zertifikat zur Verfügung:
 certificate#:#certificate_ph_street#:#Straße

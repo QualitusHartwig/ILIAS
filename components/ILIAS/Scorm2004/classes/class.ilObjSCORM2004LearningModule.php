@@ -742,14 +742,13 @@ class ilObjSCORM2004LearningModule extends ilObjSCORMLearningModule
     /**
     * Get the Unique Scaled Score of a course
     * Conditions: Only one SCO may set cmi.score.scaled
-    * @return float scaled score, -1 if not unique
+    * @return float|null scaled score, null if not unique
     */
-    public static function _getUniqueScaledScoreForUser(int $a_id, int $a_user): float
+    public static function _getUniqueScaledScoreForUser(int $a_id, int $a_user): ?float
     {
         global $DIC;
 
         $ilDB = $DIC->database();
-        $ilUser = $DIC->user();
         $scos = array();
 
         $val_set = $ilDB->queryF(
@@ -777,7 +776,7 @@ class ilObjSCORM2004LearningModule extends ilObjSCORMLearningModule
                 }
             }
         }
-        return ($set == 1) ? $scaled : -1;
+        return ($set == 1) ? (float) $scaled : null;
     }
 
     /**
@@ -916,7 +915,7 @@ class ilObjSCORM2004LearningModule extends ilObjSCORMLearningModule
     }
 
     /**
-     * Returns score.max for the learning module, refered to the last sco where score.max is set.
+     * Returns score.max for the learning module if exactly one SCO sets cmi.score.max.
      */
     public static function _getMaxScoreForUser(int $a_id, int $a_user): ?float
     {
@@ -941,7 +940,7 @@ class ilObjSCORM2004LearningModule extends ilObjSCORMLearningModule
             $scos[] = $row['cp_node_id'];
         }
 
-        $set = 0; //numbers of SCO that set cmi.score.scaled
+        $set = 0; //number of SCOs that set cmi.score.max
         $max = null;
         foreach ($scos as $i => $value) {
             $res = $ilDB->queryF(
